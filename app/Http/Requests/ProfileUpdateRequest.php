@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+
+class ProfileUpdateRequest extends FormRequest
+{
+
+    public function rules(): array
+    {
+        return [
+            'first_name' => ['required', 'string', 'max:255'],
+            'last_name' => ['required', 'string', 'max:255'],
+            'birthday' => ['nullable', 'date', 'before:today'],
+            'gender' => ['in:male,female'],
+            'country' => ['required', 'string', 'size:2'],
+            'street_address'=>'nullable',
+            'city' =>'nullable',
+            'state'=>'nullable',
+            'postal_code'=>'nullable',
+            'locale'=>'nullable',
+        ];
+    }
+}
